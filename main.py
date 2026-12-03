@@ -20,8 +20,9 @@ Tips: (1) Fluffy — cold water and 30 seconds of whisking trap air. (2) Golden 
 def main() -> None:
     text = RECIPE
     assert 1 <= len(text) <= 1000, f"recipe is {len(text)} chars, gate is 1-1000"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text)
 
 
